@@ -1,22 +1,91 @@
 @import "tailwindcss";
 
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --color-background: #050505;
+  --color-foreground: #ffffff;
+
+  --color-primary: #22c55e;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #111111;
+  --color-secondary-foreground: #ffffff;
+
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #a1a1aa;
+
+  --color-border: #27272a;
+
+  --spacing-section: 96px;
+  --spacing-grid: 32px;
+  --spacing-card: 24px;
+  --spacing-small: 12px;
+  --spacing-container: 1rem;
+  --spacing-container-lg: 2rem;
+
+  --container-page: 1440px;
+  --container-content: 1024px;
+  --container-narrow: 768px;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+
+  --font-size-hero: 4.5rem;
+  --font-size-h1: 3.5rem;
+  --font-size-h2: 3rem;
+  --font-size-h3: 2.25rem;
+  --font-size-h4: 1.75rem;
+  --font-size-body-large: 1.25rem;
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+
+  --font-weight-hero: 800;
+  --font-weight-h1: 700;
+  --font-weight-h2: 700;
+  --font-weight-h3: 600;
+  --font-weight-h4: 600;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
-    /* Smooth scrolling */
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-    /* Smooth scrolling */
-    scroll-behavior: smooth;
-
-    /* Disable scrollbars globally */
-    overflow-x: hidden;
-
-    /* height */
-    height: 100vh;
-    width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-@layer base {
-    @import "tailwindcss-animated";
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border: 2px solid var(--color-background);
+  border-radius: 999px;
 }

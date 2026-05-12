@@ -1,11 +1,13 @@
-import Image from "next/image";
+import { FallbackHome } from "@/components/storyblok/fallback-home";
+import { StoryblokRenderer } from "@/components/storyblok/storyblok-renderer";
+import { getStoryblokStory } from "@/lib/storyblok/api";
 
-export default function Home() {
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-between p-24 bg-background text-foreground">
-      <p>
-        Home Page - under development
-      </p>
-    </div>
-  );
+export default async function Home() {
+  const story = await getStoryblokStory();
+
+  if (!story) {
+    return <FallbackHome />;
+  }
+
+  return <StoryblokRenderer story={story} />;
 }
