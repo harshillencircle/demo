@@ -57,7 +57,6 @@ export function Button({
   ...props
 }: ButtonProps) {
   const isDisabled = disabled || isLoading;
-  const hasVisibleContent = Boolean(children || loadingText);
   const buttonClassName = cn(
     "inline-flex shrink-0 items-center justify-center rounded-lg font-semibold transition-colors",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -66,32 +65,38 @@ export function Button({
     buttonSizes[size],
     className,
   );
-  const content = (
-    <>
-      {isLoading ? (
-        <span
-          aria-hidden="true"
-          className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
-        />
-      ) : (
-        iconLeft && (
-          <span aria-hidden="true" className="inline-flex shrink-0">
-            {iconLeft}
+  const renderContent = (contentChildren: ReactNode) => {
+    const hasVisibleContent = Boolean(contentChildren || loadingText);
+
+    return (
+      <>
+        {isLoading ? (
+          <span
+            aria-hidden="true"
+            className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+          />
+        ) : (
+          iconLeft && (
+            <span aria-hidden="true" className="inline-flex shrink-0">
+              {iconLeft}
+            </span>
+          )
+        )}
+
+        {hasVisibleContent && (
+          <span>
+            {isLoading ? loadingText || contentChildren : contentChildren}
           </span>
-        )
-      )}
+        )}
 
-      {hasVisibleContent && (
-        <span>{isLoading ? loadingText || children : children}</span>
-      )}
-
-      {!isLoading && iconRight && (
-        <span aria-hidden="true" className="inline-flex shrink-0">
-          {iconRight}
-        </span>
-      )}
-    </>
-  );
+        {!isLoading && iconRight && (
+          <span aria-hidden="true" className="inline-flex shrink-0">
+            {iconRight}
+          </span>
+        )}
+      </>
+    );
+  };
 
   if (asChild) {
     const child = Children.only(children);
@@ -113,7 +118,7 @@ export function Button({
       "aria-disabled": isDisabled || undefined,
       className: cn(buttonClassName, childElement.props.className),
       tabIndex: isDisabled ? -1 : childElement.props.tabIndex,
-      children: content,
+      children: renderContent(childElement.props.children),
     });
   }
 
@@ -125,7 +130,7 @@ export function Button({
       type={type}
       {...props}
     >
-      {content}
+      {renderContent(children)}
     </button>
   );
 }

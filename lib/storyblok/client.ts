@@ -10,7 +10,7 @@ const accessToken =
 export const getStoryblokApi = storyblokInit({
   accessToken,
   apiOptions: {
-    region: process.env.STORYBLOK_REGION || "us",
+    region: process.env.STORYBLOK_REGION || "eu",
   },
   components: storyblokComponents,
   customFallbackComponent: MissingBlock,

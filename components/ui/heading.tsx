@@ -29,7 +29,11 @@ type HeadingProps<TTag extends ElementType = "h2"> = {
   variant?: HeadingVariant;
 } & Omit<ComponentPropsWithoutRef<TTag>, "as" | "children" | "className">;
 
-export function Heading<TTag extends HeadingTag = "h2">({
+function isHeadingVariant(value: string): value is HeadingVariant {
+  return value in headingStyles;
+}
+
+export function Heading<TTag extends ElementType = "h2">({
   as,
   children,
   className,
@@ -38,7 +42,8 @@ export function Heading<TTag extends HeadingTag = "h2">({
   ...props
 }: HeadingProps<TTag>) {
   const Tag = as ?? "h2";
-  const visualVariant = variant ?? (Tag as HeadingVariant);
+  const tagName = typeof Tag === "string" ? Tag : "h2";
+  const visualVariant = variant ?? (isHeadingVariant(tagName) ? tagName : "h2");
 
   return (
     <Tag

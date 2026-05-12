@@ -20,7 +20,9 @@ export function normalizeStoryblokSlug(slug?: string[] | string) {
 export async function getStoryblokVersion(): Promise<StoryblokVersion> {
   const { isEnabled } = await draftMode();
 
-  return isEnabled ? "draft" : "published";
+  return isEnabled || process.env.NODE_ENV === "development"
+    ? "draft"
+    : "published";
 }
 
 export async function getStoryblokStory(

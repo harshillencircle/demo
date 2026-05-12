@@ -33,10 +33,106 @@ export type HeroBlok = StoryblokBaseBlok<"hero"> & {
   eyebrow?: string;
   title?: string;
   description?: string;
+  subtitle?: string;
   buttons?: StoryblokButton[];
+  button_label?: string;
+  button_link?: StoryblokLink;
   image?: StoryblokAsset;
+  theme?: "dark" | "light";
 };
 
-export type StoryblokBlok = PageBlok | HeroBlok | StoryblokBaseBlok<string>;
+export type CTABlok = StoryblokBaseBlok<"cta"> & {
+  title?: string;
+  description?: string;
+  buttons?: StoryblokButton[];
+};
+
+export type FeatureItemBlok = StoryblokBaseBlok<"feature_item"> & {
+  title?: string;
+  description?: string;
+};
+
+export type FeatureGridBlok = StoryblokBaseBlok<"feature_grid"> & {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  features?: FeatureItemBlok[];
+};
+
+export type RichTextBlok = StoryblokBaseBlok<"rich_text"> & {
+  content?: unknown;
+};
+
+export type CardItemBlok = StoryblokBaseBlok<"card_item"> & {
+  title?: string;
+  description?: string;
+  image?: StoryblokAsset;
+  link?: StoryblokLink;
+};
+
+export type CardsBlok = StoryblokBaseBlok<"cards"> & {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  cards?: CardItemBlok[];
+};
+
+export type TestimonialItemBlok = StoryblokBaseBlok<"testimonial_item"> & {
+  quote?: string;
+  name?: string;
+  role?: string;
+  avatar?: StoryblokAsset;
+};
+
+export type TestimonialsBlok = StoryblokBaseBlok<"testimonials"> & {
+  eyebrow?: string;
+  title?: string;
+  testimonials?: TestimonialItemBlok[];
+};
+
+export type FAQItemBlok = StoryblokBaseBlok<"faq_item"> & {
+  question?: string;
+  answer?: string;
+};
+
+export type FAQBlok = StoryblokBaseBlok<"faq"> & {
+  eyebrow?: string;
+  title?: string;
+  items?: FAQItemBlok[];
+};
+
+export type StatItemBlok = StoryblokBaseBlok<"stat_item"> & {
+  value?: string;
+  label?: string;
+  description?: string;
+};
+
+export type StatsBlok = StoryblokBaseBlok<"stats"> & {
+  eyebrow?: string;
+  title?: string;
+  stats?: StatItemBlok[];
+};
+
+export type MediaSectionBlok = StoryblokBaseBlok<"media_section"> & {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  image?: StoryblokAsset;
+  image_position?: "left" | "right";
+  buttons?: StoryblokButton[];
+};
+
+export type StoryblokBlok =
+  | PageBlok
+  | HeroBlok
+  | CTABlok
+  | FeatureGridBlok
+  | RichTextBlok
+  | CardsBlok
+  | TestimonialsBlok
+  | FAQBlok
+  | StatsBlok
+  | MediaSectionBlok
+  | StoryblokBaseBlok<string>;
 
 export type StoryblokStory = ISbStoryData<PageBlok>;
