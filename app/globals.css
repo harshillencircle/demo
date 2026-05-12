@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+html {
+    /* Smooth scrolling */
+    scroll-behavior: smooth;
+}
+
+body {
+    /* Smooth scrolling */
+    scroll-behavior: smooth;
+
+    /* Disable scrollbars globally */
+    overflow-x: hidden;
+
+    /* height */
+    height: 100vh;
+    width: 100vw;
+}
+
+@layer base {
+    @import "tailwindcss-animated";
+}
