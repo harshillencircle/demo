@@ -1,4 +1,4 @@
-import { apiPlugin, storyblokInit } from "@storyblok/react";
+import { apiPlugin, storyblokInit } from "@storyblok/react/rsc";
 
 import { MissingBlock, storyblokComponents } from "@/lib/storyblok/components";
 

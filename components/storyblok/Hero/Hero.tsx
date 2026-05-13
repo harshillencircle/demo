@@ -1,10 +1,12 @@
-import Image from "next/image";
 import { storyblokEditable } from "@storyblok/react/rsc";
 
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { StoryblokButtons } from "@/components/storyblok/shared";
+import {
+  StoryblokButtons,
+  StoryblokImage,
+} from "@/components/storyblok/shared";
 import type { StoryblokButton } from "@/types/storyblok";
 import { cn } from "@/lib/utils/cn";
 
@@ -63,12 +65,12 @@ export default function Hero({ blok }: HeroProps) {
 
         {hasImage && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-secondary shadow-2xl">
-            <Image
-              alt={blok.image?.alt || blok.image?.name || ""}
+            <StoryblokImage
+              asset={blok.image}
               className="object-cover"
               fill
+              priority
               sizes="(min-width: 1024px) 50vw, 100vw"
-              src={blok.image?.filename ?? ""}
             />
           </div>
         )}

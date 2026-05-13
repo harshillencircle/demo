@@ -27,6 +27,16 @@ export type StoryblokBaseBlok<TComponent extends string> = SbBlokData & {
 
 export type PageBlok = StoryblokBaseBlok<"page"> & {
   body?: StoryblokBlok[];
+  canonical_url?: string;
+  meta_description?: string;
+  meta_title?: string;
+  no_index?: boolean;
+  og_description?: string;
+  og_image?: StoryblokAsset;
+  og_title?: string;
+  seo_description?: string;
+  seo_title?: string;
+  title?: string;
 };
 
 export type HeroBlok = StoryblokBaseBlok<"hero"> & {

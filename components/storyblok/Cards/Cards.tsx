@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { storyblokEditable } from "@storyblok/react/rsc";
 
-import { BlockHeader } from "@/components/storyblok/shared";
+import { BlockHeader, StoryblokImage } from "@/components/storyblok/shared";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
@@ -28,12 +27,11 @@ export default function Cards({ blok }: CardsProps) {
                 <article className="h-full overflow-hidden rounded-xl border border-border bg-secondary/50">
                   {card.image?.filename && (
                     <div className="relative aspect-[16/10] bg-muted">
-                      <Image
-                        alt={card.image.alt || card.image.name || ""}
+                      <StoryblokImage
+                        asset={card.image}
                         className="object-cover"
                         fill
                         sizes="(min-width: 1024px) 33vw, 100vw"
-                        src={card.image.filename}
                       />
                     </div>
                   )}

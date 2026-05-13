@@ -1,7 +1,9 @@
-import Image from "next/image";
 import { storyblokEditable } from "@storyblok/react/rsc";
 
-import { StoryblokButtons } from "@/components/storyblok/shared";
+import {
+  StoryblokButtons,
+  StoryblokImage,
+} from "@/components/storyblok/shared";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
@@ -22,12 +24,11 @@ export default function MediaSection({ blok }: MediaSectionProps) {
               !mediaFirst && "lg:order-2",
             )}
           >
-            <Image
-              alt={blok.image.alt || blok.image.name || ""}
+            <StoryblokImage
+              asset={blok.image}
               className="object-cover"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              src={blok.image.filename}
             />
           </div>
         )}

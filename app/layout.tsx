@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { StoryblokProvider } from "@/providers/storyblok-provider";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,8 +10,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js + Storyblok",
-  description: "Demo site using Next.js, Storyblok and Tailwind CSS",
+  description: siteConfig.description,
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: siteConfig.name,
+    template: `%s | ${siteConfig.name}`,
+  },
 };
 
 export default function RootLayout({

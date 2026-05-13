@@ -7,7 +7,10 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   // Override default ignores of eslint-config-next.
-  jsxA11y.recommended,
+  {
+    name: "jsx-a11y/recommended-rules",
+    rules: jsxA11y.flatConfigs.recommended.rules,
+  },
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
